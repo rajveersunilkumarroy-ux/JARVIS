@@ -1,0 +1,25 @@
+{
+  "name": "JARVIS — Zen Focus Sanctuary & Job Prep",
+  "short_name": "JARVIS",
+  "description": "Private Multi-Profile Zen Bonsai Sanctuary, Job Prep CRM, Revision Vault, Level 1-7 Coding Tracker, 4-Day CV Sprints & Weekly Insights.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f0e8",
+  "theme_color": "#cf8874",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

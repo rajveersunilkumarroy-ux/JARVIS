@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f0e8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>JARVIS — Zen Focus Sanctuary &amp; Job Prep</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Subtle Warm Linen Ambient Layer -->
+  <div class="zen-backdrop" aria-hidden="true"></div>
+
+  <!-- Blossom Confetti Layer -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===================== PRIVACY GATE: "WHO'S ENTERING JARVIS?" ===================== -->
+  <div id="privacy-gate" class="onboarding-gate">
+    <div class="gate-container zen-card">
+      <div class="onboard-brand">
+        <div class="arc-logo-gate">
+          <svg class="arc-reactor-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="arcGlow_gate" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="32%" stop-color="#8BF0FF"/>
+                <stop offset="68%" stop-color="#2CC8F2" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#2CC8F2" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcRing_gate" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7EEFFF"/>
+                <stop offset="50%" stop-color="#35C8F2"/>
+                <stop offset="100%" stop-color="#86E8FF"/>
+              </linearGradient>
+              <linearGradient id="arcCoil_gate" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E2A48E"/>
+                <stop offset="50%" stop-color="#CF8874"/>
+                <stop offset="100%" stop-color="#9A6050"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft Energy Halo -->
+            <circle cx="50" cy="50" r="46" fill="url(#arcGlow_gate)" opacity="0.34" class="arc-halo-pulse"/>
+            <!-- Dark Metallic Outer Casing -->
+            <circle cx="50" cy="50" r="43" fill="#1b2430" stroke="#475b70" stroke-width="2"/>
+            <circle cx="50" cy="50" r="39.5" fill="none" stroke="#cf8874" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+            <!-- Rotating Outer Energy Ring + 10 Coils -->
+            <g class="arc-spin-cw">
+              <circle cx="50" cy="50" r="33.5" fill="none" stroke="url(#arcRing_gate)" stroke-width="6.5" opacity="0.92"/>
+              <circle cx="50" cy="50" r="33.5" fill="none" stroke="#E8FCFF" stroke-width="1.6" stroke-dasharray="14 7.05"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(0 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(36 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(72 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(108 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(144 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(180 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(216 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(252 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(288 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_gate)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(324 50 50)"/>
+            </g>
+            <!-- Counter-Rotating Inner Turbine Ring -->
+            <g class="arc-spin-ccw">
+              <circle cx="50" cy="50" r="23.5" fill="#132232" stroke="#53D9FF" stroke-width="2.2"/>
+              <circle cx="50" cy="50" r="20.5" fill="none" stroke="#9DF2FF" stroke-width="1.4" stroke-dasharray="6 5"/>
+              <path d="M50 28 L53 35 L47 35 Z" fill="#8BF0FF"/>
+              <path d="M50 72 L53 65 L47 65 Z" fill="#8BF0FF"/>
+              <path d="M28 50 L35 53 L35 47 Z" fill="#8BF0FF"/>
+              <path d="M72 50 L65 53 L65 47 Z" fill="#8BF0FF"/>
+            </g>
+            <!-- Pulsing Arc Reactor Core -->
+            <g class="arc-core-pulse">
+              <circle cx="50" cy="50" r="14.5" fill="url(#arcGlow_gate)"/>
+              <polygon points="50,38.5 60,55.8 40,55.8" fill="none" stroke="#E9FDFF" stroke-width="1.7" stroke-linejoin="round" opacity="0.92"/>
+              <circle cx="50" cy="50" r="7" fill="#F2FEFF"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <h1 class="onboard-title">JARVIS Focus Sanctuary</h1>
+          <p class="onboard-sub">Private Multi-Profile Workspace • PIN Protected</p>
+        </div>
+      </div>
+
+      <!-- STEP A: Profile Selector Screen (Shown every time index.html opens) -->
+      <div id="gate-picker-panel">
+        <h2 class="card-title mb-4">Who is entering today?</h2>
+        <p class="muted-text mb-16">Select your profile and enter your private 4-digit PIN to unlock your sanctuary.</p>
+        <div id="gate-profiles-grid" class="gate-profiles-grid"></div>
+        <div class="gate-footer-actions mt-16">
+          <button type="button" id="gate-open-create-btn" class="btn-terracotta pill-sm">+ New Profile</button>
+          <button type="button" id="gate-open-restore-btn" class="btn-zen-outline pill-sm">📥 Restore WhatsApp Backup</button>
+        </div>
+      </div>
+
+      <!-- STEP B: Private 4-Digit PIN Unlock Screen -->
+      <div id="gate-pin-panel" class="hidden">
+        <div class="pin-unlock-header">
+          <div class="pin-avatar-ring" id="pin-target-avatar"></div>
+          <div>
+            <h2 class="card-title" id="pin-target-name">Unlock Profile</h2>
+            <p class="tiny-muted" id="pin-target-meta">Enter your private 4-digit PIN</p>
+          </div>
+        </div>
+        <form id="pin-unlock-form" class="mt-16">
+          <div class="field-group">
+            <label for="pin-unlock-input">4-Digit Privacy PIN</label>
+            <input type="password" id="pin-unlock-input" maxlength="4" inputmode="numeric" pattern="\d{4}" placeholder="••••" class="pin-code-input" autocomplete="off" required />
+          </div>
+          <div id="pin-unlock-error" class="form-error"></div>
+          <div class="btn-row mt-8">
+            <button type="submit" class="btn-terracotta" style="flex:1;">🔓 Unlock Sanctuary</button>
+            <button type="button" id="pin-back-btn" class="btn-zen-outline">← Switch User</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- STEP C: Create New Profile Form (Name, Age, Goal, Why, WhatsApp, 4-Digit PIN) -->
+      <div id="gate-create-panel" class="hidden">
+        <div class="card-head">
+          <h2 class="card-title">Create Your Private Profile</h2>
+          <button type="button" id="create-back-btn" class="zen-mini-link hidden">← Back to Profiles</button>
+        </div>
+        <p class="tiny-muted mb-12">Koi email ya OTP nahi — bas basic details aur apna private 4-digit PIN set karo.</p>
+
+        <form id="onboarding-form">
+          <div class="two-field-row">
+            <div class="field-group">
+              <label for="onboard-name">Your Name</label>
+              <input type="text" id="onboard-name" placeholder="e.g., Rajveer" required autocomplete="name" />
+            </div>
+            <div class="field-group">
+              <label for="onboard-age">Your Age</label>
+              <input type="number" id="onboard-age" min="10" max="99" placeholder="e.g., 22" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="onboard-goal">Your Main Goal</label>
+            <input type="text" id="onboard-goal" placeholder="e.g., Crack Software Engineer Role" required />
+          </div>
+
+          <div class="field-group">
+            <label for="onboard-why">Why do you want to use this website?</label>
+            <textarea id="onboard-why" rows="2" placeholder="e.g., Stay consistent daily, master Java/Spring Boot, track job apps & 5 CV projects..." required></textarea>
+          </div>
+
+          <div class="two-field-row">
+            <div class="field-group">
+              <label for="onboard-pin">Private 4-Digit Lock PIN</label>
+              <input type="password" id="onboard-pin" maxlength="4" inputmode="numeric" pattern="\d{4}" placeholder="4 digits" required />
+            </div>
+            <div class="field-group">
+              <label for="onboard-wa">WhatsApp (for Backup)</label>
+              <input type="tel" id="onboard-wa" placeholder="+91 98765 43210" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div id="onboard-error" class="form-error"></div>
+          <button type="submit" class="btn-terracotta full-width mt-8">Create Private Sanctuary →</button>
+        </form>
+      </div>
+
+      <!-- STEP D: Restore Backup Directly on New Device -->
+      <div id="gate-restore-panel" class="hidden">
+        <div class="card-head">
+          <h2 class="card-title">Restore Profile From WhatsApp</h2>
+          <button type="button" id="gate-restore-back-btn" class="zen-mini-link">← Back</button>
+        </div>
+        <p class="tiny-muted mb-12">Paste your <code>JARVIS_BACKUP::...::END</code> message from WhatsApp or choose a <code>.json</code> backup file.</p>
+        <div class="field-group">
+          <label for="gate-restore-textarea">Backup Message / Code</label>
+          <textarea id="gate-restore-textarea" rows="3" placeholder="Paste JARVIS_BACKUP::...::END here"></textarea>
+        </div>
+        <div id="gate-restore-error" class="form-error"></div>
+        <div class="btn-row mt-8">
+          <button type="button" id="gate-restore-submit-btn" class="btn-terracotta pill-sm">📥 Restore Profile</button>
+          <label class="btn-zen-outline pill-sm file-upload-btn">
+            ⬆ Choose .json File
+            <input type="file" id="gate-restore-file-input" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MAIN APPLICATION SHELL (EXACT UI.PNG LAYOUT) ===================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Tap-Outside Backdrop (sits cleanly behind sidebar) -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Left Floating Vertical Sidebar -->
+    <aside class="sidebar zen-card" id="sidebar">
+      <div class="sidebar-top">
+        <div class="sidebar-brand" id="logo-home-btn" title="JARVIS Home">
+          <div class="sidebar-arc-logo">
+            <svg class="arc-reactor-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="arcGlow_side" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="32%" stop-color="#8BF0FF"/>
+                <stop offset="68%" stop-color="#2CC8F2" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#2CC8F2" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcRing_side" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7EEFFF"/>
+                <stop offset="50%" stop-color="#35C8F2"/>
+                <stop offset="100%" stop-color="#86E8FF"/>
+              </linearGradient>
+              <linearGradient id="arcCoil_side" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E2A48E"/>
+                <stop offset="50%" stop-color="#CF8874"/>
+                <stop offset="100%" stop-color="#9A6050"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft Energy Halo -->
+            <circle cx="50" cy="50" r="46" fill="url(#arcGlow_side)" opacity="0.34" class="arc-halo-pulse"/>
+            <!-- Dark Metallic Outer Casing -->
+            <circle cx="50" cy="50" r="43" fill="#1b2430" stroke="#475b70" stroke-width="2"/>
+            <circle cx="50" cy="50" r="39.5" fill="none" stroke="#cf8874" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+            <!-- Rotating Outer Energy Ring + 10 Coils -->
+            <g class="arc-spin-cw">
+              <circle cx="50" cy="50" r="33.5" fill="none" stroke="url(#arcRing_side)" stroke-width="6.5" opacity="0.92"/>
+              <circle cx="50" cy="50" r="33.5" fill="none" stroke="#E8FCFF" stroke-width="1.6" stroke-dasharray="14 7.05"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(0 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(36 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(72 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(108 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(144 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(180 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(216 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(252 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(288 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_side)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(324 50 50)"/>
+            </g>
+            <!-- Counter-Rotating Inner Turbine Ring -->
+            <g class="arc-spin-ccw">
+              <circle cx="50" cy="50" r="23.5" fill="#132232" stroke="#53D9FF" stroke-width="2.2"/>
+              <circle cx="50" cy="50" r="20.5" fill="none" stroke="#9DF2FF" stroke-width="1.4" stroke-dasharray="6 5"/>
+              <path d="M50 28 L53 35 L47 35 Z" fill="#8BF0FF"/>
+              <path d="M50 72 L53 65 L47 65 Z" fill="#8BF0FF"/>
+              <path d="M28 50 L35 53 L35 47 Z" fill="#8BF0FF"/>
+              <path d="M72 50 L65 53 L65 47 Z" fill="#8BF0FF"/>
+            </g>
+            <!-- Pulsing Arc Reactor Core -->
+            <g class="arc-core-pulse">
+              <circle cx="50" cy="50" r="14.5" fill="url(#arcGlow_side)"/>
+              <polygon points="50,38.5 60,55.8 40,55.8" fill="none" stroke="#E9FDFF" stroke-width="1.7" stroke-linejoin="round" opacity="0.92"/>
+              <circle cx="50" cy="50" r="7" fill="#F2FEFF"/>
+            </g>
+          </svg>
+          </div>
+          <span class="sidebar-brand-name">JARVIS</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary Navigation">
+          <button class="nav-item active" data-view="dashboard">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="nav-item" data-view="timer">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+            <span>Focus Timer</span>
+          </button>
+
+          <button class="nav-item" data-view="forest">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 21v-7"/><path d="M12 14c-4 0-6.5-2.5-6.5-5.5C5.5 5 8.5 3 12 3s6.5 2 6.5 5.5c0 3-2.5 5.5-6.5 5.5Z"/>
+              <path d="M12 14l2.5-2.5"/><path d="M12 11.5L9.5 9"/>
+            </svg>
+            <span>Forest Garden</span>
+          </button>
+
+          <button class="nav-item" data-view="prep">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              <line x1="9" y1="8" x2="16" y2="8"/><line x1="9" y1="12" x2="14" y2="12"/>
+            </svg>
+            <span>Prep Vault</span>
+          </button>
+
+          <button class="nav-item" data-view="projects">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
+              <polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/>
+            </svg>
+            <span>CV Projects</span>
+          </button>
+
+          <button class="nav-item" data-view="tasks">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 7 6 9 9 5"/><line x1="12" y1="7" x2="20" y2="7"/>
+              <polyline points="4 13 6 15 9 11"/><line x1="12" y1="13" x2="20" y2="13"/>
+              <polyline points="4 19 6 21 9 17"/><line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span>Daily Tasks</span>
+          </button>
+
+          <button class="nav-item" data-view="jobs">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              <path d="M3 13h18"/>
+            </svg>
+            <span>Job Pipeline</span>
+          </button>
+
+          <button class="nav-item" data-view="reports">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="20" x2="5" y2="13"/><line x1="10" y1="20" x2="10" y2="8"/>
+              <line x1="15" y1="20" x2="15" y2="11"/><line x1="20" y1="20" x2="20" y2="5"/>
+            </svg>
+            <span>Weekly Report</span>
+          </button>
+
+          <button class="nav-item" data-view="levels">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 3 14.8 8.7 21 9.6 16.5 14 17.6 20.2 12 17.2 6.4 20.2 7.5 14 3 9.6 9.2 8.7 12 3"/>
+            </svg>
+            <span>Level &amp; Unlocks</span>
+          </button>
+
+          <button class="nav-item" data-view="profile">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/><path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"/>
+            </svg>
+            <span>Profile</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Bottom Sidebar: Lock/Switch + Minimalist Zen Theme Switch -->
+      <div class="sidebar-bottom">
+        <button type="button" id="sidebar-lock-btn" class="zen-mini-pill" title="Lock & Switch Profile (Shift+L)">🔒 Lock</button>
+        <button type="button" id="theme-toggle-pill" class="zen-switch" title="Switch Light / Dark Mode" aria-label="Switch Light or Dark Mode">
+          <span class="zen-switch-knob"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Top Header Matching ui.png -->
+      <header class="top-header">
+        <div class="greeting-block">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Open Menu">☰</button>
+          <div>
+            <h1 class="welcome-title">
+              <span id="header-greeting">Good day</span>, <span id="header-first-name">User</span> <span class="greeting-dot">•</span>
+            </h1>
+            <p class="welcome-sub" id="header-subtitle">Focus Sanctuary Active</p>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/>
+          </svg>
+          <input type="text" id="global-search" placeholder="Search topics, companies, flashcards ( / )" autocomplete="off" />
+          <div id="search-results-dropdown" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="header-profile-card zen-card" id="header-profile-card" title="Open Profile & Backup">
+          <div class="header-avatar-circle" id="header-avatar-slot"></div>
+          <div class="header-profile-meta">
+            <div class="header-lvl-line" id="header-xp-text">Level 1 • 0 / 350 XP</div>
+            <div class="header-goal-line" id="header-goal-text">Goal: Ready to set</div>
+            <div class="header-coins-line">✦ <span id="header-coins-text">0 Focus Coins</span></div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Smart 7-Day WhatsApp Backup Reminder Banner -->
+      <div id="backup-reminder-bar" class="backup-reminder-bar hidden">
+        <span id="backup-reminder-text">💬 It's been 7+ days since your last WhatsApp data backup. Keep your trees safe!</span>
+        <div class="btn-row">
+          <button type="button" id="reminder-backup-now-btn" class="btn-terracotta pill-sm">Backup Now</button>
+          <button type="button" id="reminder-dismiss-btn" class="icon-action-btn" title="Dismiss for today">✕</button>
+        </div>
+      </div>
+
+      <!-- ===================== VIEW 1: DASHBOARD (EXACT UI.PNG BENTO) ===================== -->
+      <section id="view-dashboard" class="view-section">
+        <!-- Daily Goal Progress + Streak Freeze Compact Strip -->
+        <div class="daily-goal-strip zen-card">
+          <div class="daily-goal-left">
+            <span class="daily-goal-label">Today's Focus Goal: <strong id="dash-today-goal-text">0.0h / 4.0h</strong></span>
+            <div class="zen-progress-track" style="max-width:260px;">
+              <div id="dash-today-goal-bar" class="zen-progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="btn-row" style="gap:8px;">
+            <span class="zen-badge" id="dash-streak-badge">🔥 0-Day Streak</span>
+            <span class="zen-badge" id="dash-freeze-badge" title="Streak Freeze protects your streak if you miss 1 day">🛡 0 Freezes</span>
+            <span class="tiny-muted desktop-hint">Shortcuts: <b>Space</b> Focus • <b>/</b> Search • <b>Shift+L</b> Lock</span>
+          </div>
+        </div>
+
+        <!-- Top Row: 2 Cards (Zen Focus Timer + Bonsai Forest Sanctuary) -->
+        <div class="bento-top-row">
+          <!-- Card 1: Zen Focus Timer -->
+          <div class="zen-card bento-timer-card">
+            <div class="card-head">
+              <h2 class="card-title">Zen Focus Timer • <span id="dash-timer-subject-label">Data Structures</span></h2>
+              <button type="button" id="dash-notify-btn" class="zen-mini-pill" title="Toggle Background Completion Alerts">🔔 Alerts</button>
+            </div>
+
+            <div class="dash-quick-config">
+              <select id="dash-subject-select" class="dash-subj-select" aria-label="Quick subject picker"></select>
+              <div class="dash-mini-durations" id="dash-duration-presets"></div>
+            </div>
+
+            <!-- Inline Custom Timer Input for Dashboard Zen Focus Timer -->
+            <form id="dash-custom-timer-form" class="custom-timer-bar hidden">
+              <input type="number" id="dash-custom-hrs" min="0" max="4" placeholder="Hr" aria-label="Custom hours" class="custom-time-num" />
+              <span class="custom-time-sep">h</span>
+              <input type="number" id="dash-custom-mins" min="0" max="240" placeholder="Min" aria-label="Custom minutes" class="custom-time-num" />
+              <span class="custom-time-sep">m</span>
+              <button type="submit" class="btn-terracotta custom-time-btn">Set</button>
+              <button type="button" id="dash-save-preset-btn" class="btn-zen-outline custom-time-btn" title="Set &amp; save as reusable preset">+ Save</button>
+            </form>
+
+            <div class="zen-ring-wrap">
+              <div class="zen-ring-bevel">
+                <svg class="zen-ring-svg" viewBox="0 0 220 220">
+                  <defs>
+                    <linearGradient id="zenTerraGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#DCA08D"/>
+                      <stop offset="55%" stop-color="#CF8773"/>
+                      <stop offset="100%" stop-color="#C07460"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="zen-ring-track" cx="110" cy="110" r="94" />
+                  <circle id="dash-ring-progress" class="zen-ring-progress" cx="110" cy="110" r="94" stroke="url(#zenTerraGrad)" />
+                </svg>
+                <div class="zen-ring-inner">
+                  <div class="zen-timer-digits" id="dash-timer-display">25:00</div>
+                  <div id="dash-seedling-slot" class="dash-seedling-slot"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-stage-caption" id="dash-stage-caption">Stage 1 • Sprouting Seed</div>
+
+            <div class="zen-timer-controls">
+              <button type="button" class="btn-terracotta pill-sm" id="dash-start-btn">▶ Start Focus</button>
+              <button type="button" class="btn-zen-outline pill-sm" id="dash-pause-btn">⏸ Pause</button>
+              <button type="button" class="btn-zen-outline pill-sm" id="dash-reset-btn">Reset</button>
+            </div>
+
+            <button type="button" class="nurture-cta-btn" id="dash-nurture-btn" title="Tap to switch your equipped Bonsai species">
+              <span class="blossom-ico" id="dash-blossom-ico">🌸</span>
+              <span id="dash-nurture-label">Bonsai: Peach Blossom • Tap to Switch Species</span>
+            </button>
+          </div>
+
+          <!-- Card 2: Bonsai Forest Sanctuary -->
+          <div class="zen-card bento-forest-card">
+            <div class="card-head">
+              <h2 class="card-title">Bonsai Forest Sanctuary • <span id="dash-forest-subtitle">0 Trees Nurtured</span></h2>
+              <div class="btn-row">
+                <button type="button" class="zen-mini-pill" id="dash-offline-log-btn">+ Log Offline</button>
+                <button type="button" class="zen-mini-link" data-jump="forest">Expand →</button>
+              </div>
+            </div>
+            <div id="dash-bonsai-stage" class="bonsai-stage"></div>
+            <div id="dash-grove-pager" class="grove-pager hidden">
+              <button type="button" class="zen-mini-pill" id="dash-grove-prev">← Prev Grove</button>
+              <span class="tiny-muted" id="dash-grove-label">Grove 1 of 1</span>
+              <button type="button" class="zen-mini-pill" id="dash-grove-next">Next Grove →</button>
+            </div>
+            <div class="forest-caption-bar" id="dash-tree-inspector">
+              Complete a focus session to nurture your first Peach Blossom Bonsai
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row: 3 Cards -->
+        <div class="bento-bottom-row">
+          <!-- Card 3: Weekly Focus Analysis -->
+          <div class="zen-card bento-analysis-card">
+            <div class="card-head">
+              <h2 class="card-title">Weekly Focus Analysis</h2>
+            </div>
+            <div class="analysis-grid">
+              <div id="dash-subject-bars" class="analysis-bars-col"></div>
+              <div id="dash-donut-chart" class="analysis-donut-col"></div>
+            </div>
+            <div class="analysis-footer">
+              <strong id="dash-week-total-hrs">0.0h</strong> <span>logged this week</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Daily Intentions -->
+          <div class="zen-card bento-tasks-card">
+            <div class="card-head">
+              <h2 class="card-title">Daily Intentions • <span id="dash-tasks-ratio">0 of 0 Done</span></h2>
+              <button type="button" class="zen-mini-link" data-jump="tasks">+ Add</button>
+            </div>
+            <div id="dash-task-list" class="intentions-list"></div>
+          </div>
+
+          <!-- Card 5: Application Milestones -->
+          <div class="zen-card bento-jobs-card">
+            <div class="card-head">
+              <h2 class="card-title">Application Milestones</h2>
+              <button type="button" class="zen-mini-link" data-jump="jobs">Manage</button>
+            </div>
+            <div id="dash-milestones-stepper" class="milestones-stepper"></div>
+            <div id="dash-recent-jobs" class="milestone-jobs-grid"></div>
+            <button type="button" class="archive-cta-btn mt-auto" data-jump="reports">
+              View Weekly Insights &amp; 365-Day Heatmap →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 2: FULL FOCUS STUDIO + BRAIN-DUMP SCRATCHPAD ===================== -->
+      <section id="view-timer" class="view-section hidden">
+        <div class="two-col-layout">
+          <div class="zen-card pad-lg">
+            <div class="card-head wrap-head">
+              <div>
+                <h2 class="section-heading">Zen Focus Studio</h2>
+                <p class="muted-text" id="studio-mode-sub">Real-clock timestamp timer — runs accurately in background + Screen Wake Lock</p>
+              </div>
+              <div class="mode-switch">
+                <button type="button" class="mode-btn active" data-timer-mode="pomodoro">Pomodoro</button>
+                <button type="button" class="mode-btn" data-timer-mode="stopwatch">Stopwatch</button>
+                <button type="button" class="mode-btn" data-timer-mode="break">☕ Break</button>
+              </div>
+            </div>
+
+            <div class="zen-ring-wrap lg">
+              <div class="zen-ring-bevel lg">
+                <svg class="zen-ring-svg" viewBox="0 0 220 220">
+                  <defs>
+                    <linearGradient id="zenTerraGradStudio" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#DCA08D"/>
+                      <stop offset="55%" stop-color="#CF8773"/>
+                      <stop offset="100%" stop-color="#C07460"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="zen-ring-track" cx="110" cy="110" r="94" />
+                  <circle id="full-ring-progress" class="zen-ring-progress" cx="110" cy="110" r="94" stroke="url(#zenTerraGradStudio)" />
+                </svg>
+                <div class="zen-ring-inner">
+                  <div class="zen-timer-digits" id="full-timer-display">25:00</div>
+                  <div id="full-seedling-slot" class="dash-seedling-slot"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="timer-stage-caption mb-16" id="full-timer-stage-label">Stage 1 • Sprouting Seed</div>
+
+            <div class="duration-presets" id="duration-presets"></div>
+
+            <div class="duration-presets hidden" id="break-presets"></div>
+
+            <!-- Custom Timer Control Bar inside Zen Focus Studio -->
+            <form id="studio-custom-timer-form" class="custom-timer-bar studio-custom-bar">
+              <span class="tiny-muted" id="studio-custom-label" style="font-weight:700;">Custom:</span>
+              <input type="number" id="studio-custom-hrs" min="0" max="4" placeholder="0" aria-label="Studio custom hours" class="custom-time-num" />
+              <span class="custom-time-sep">h</span>
+              <input type="number" id="studio-custom-mins" min="0" max="240" placeholder="35" aria-label="Studio custom minutes" class="custom-time-num" />
+              <span class="custom-time-sep">m</span>
+              <button type="submit" class="btn-terracotta custom-time-btn">Set Timer</button>
+              <button type="button" id="studio-save-preset-btn" class="btn-zen-outline custom-time-btn" title="Save as reusable preset pill">+ Add Preset</button>
+            </form>
+
+            <div class="zen-timer-controls">
+              <button type="button" id="full-start-btn" class="btn-terracotta">▶ Start Focus</button>
+              <button type="button" id="full-pause-btn" class="btn-zen-outline hidden">⏸ Pause</button>
+              <button type="button" id="full-finish-sw-btn" class="btn-terracotta hidden">✓ Finish &amp; Plant Bonsai</button>
+              <button type="button" id="full-reset-btn" class="btn-zen-outline">Reset</button>
+            </div>
+
+            <div class="text-center mt-12">
+              <button type="button" id="studio-offline-log-btn" class="zen-mini-link">+ Studied offline in notebook? Log Offline Session</button>
+            </div>
+          </div>
+
+          <div class="stack-col">
+            <div class="zen-card pad-md">
+              <h3 class="card-title mb-12">Session Configuration</h3>
+              <div class="field-group">
+                <label for="timer-subject-select">Subject / Focus Area</label>
+                <select id="timer-subject-select"></select>
+              </div>
+              <div class="field-group">
+                <label for="timer-tree-select">Bonsai Species to Nurture</label>
+                <select id="timer-tree-select"></select>
+              </div>
+              <div class="field-group">
+                <label for="timer-task-link">Linked Daily Intention (Optional)</label>
+                <select id="timer-task-link"></select>
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Background Completion Alerts</strong>
+                  <p class="tiny-muted" id="notify-status-note">Get notified when your bonsai blooms while tab is minimised</p>
+                </div>
+                <input type="checkbox" id="notify-toggle" class="switch-input" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Strict Tab-Lock Mode (Optional)</strong>
+                  <p class="tiny-muted">Keep OFF so timer keeps counting smoothly when minimised</p>
+                </div>
+                <input type="checkbox" id="deep-focus-toggle" class="switch-input" />
+              </div>
+              <div class="toggle-row">
+                <div>
+                  <strong>Hyperbolic 2x XP Mode</strong>
+                  <p class="tiny-muted" id="hyperbolic-lock-note">Unlocks at Level 5</p>
+                </div>
+                <input type="checkbox" id="hyperbolic-toggle" class="switch-input" />
+              </div>
+            </div>
+
+            <!-- Distraction Brain-Dump Scratchpad -->
+            <div class="zen-card pad-md">
+              <div class="card-head">
+                <h3 class="card-title">🧠 Distraction Brain-Dump</h3>
+                <div class="btn-row" style="gap:6px;">
+                  <button type="button" id="scratchpad-to-task-btn" class="zen-mini-pill">→ Add as Task</button>
+                  <button type="button" id="scratchpad-clear-btn" class="zen-mini-link">Clear</button>
+                </div>
+              </div>
+              <textarea id="focus-scratchpad" rows="3" placeholder="Random thought popped up while studying? Park it here in 2 seconds instead of checking your phone..."></textarea>
+            </div>
+
+            <div class="zen-card pad-md">
+              <h3 class="card-title mb-12">Ambient Soundscapes &amp; Calm</h3>
+              <div class="sound-grid">
+                <button type="button" class="sound-pill active" data-sound="off">🔇 Off</button>
+                <button type="button" class="sound-pill" data-sound="binaural">✨ Zen Binaural</button>
+                <button type="button" class="sound-pill" data-sound="rain">🌧 Soft Rain</button>
+                <button type="button" class="sound-pill" data-sound="lofi">🎹 Warm Lo-Fi</button>
+              </div>
+              <button type="button" class="btn-zen-outline full-width mt-12" id="full-breathe-open">
+                🫧 Open 4-4-4 Box Breathing Guide
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 3: FOREST GARDEN & HISTORY ===================== -->
+      <section id="view-forest" class="view-section hidden">
+        <div class="zen-card pad-lg mb-20">
+          <div class="card-head wrap-head">
+            <div>
+              <h2 class="section-heading">Bonsai Forest Sanctuary</h2>
+              <p class="muted-text" id="forest-ground-stats">Your peaceful zen garden • Browse groves &amp; click any bonsai to inspect</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" id="forest-offline-log-btn" class="btn-zen-outline pill-sm">+ Log Offline Session</button>
+              <select id="forest-period-filter" class="compact-select">
+                <option value="all">All Time</option>
+                <option value="week">This Week</option>
+                <option value="today">Today</option>
+              </select>
+              <span class="zen-badge" id="forest-coins-chip">✦ 0 Focus Coins</span>
+            </div>
+          </div>
+          <div id="full-bonsai-stage" class="bonsai-stage bonsai-stage-lg"></div>
+          <div id="full-grove-pager" class="grove-pager hidden">
+            <button type="button" class="zen-mini-pill" id="full-grove-prev">← Prev Grove</button>
+            <span class="tiny-muted" id="full-grove-label">Grove 1 of 1</span>
+            <button type="button" class="zen-mini-pill" id="full-grove-next">Next Grove →</button>
+          </div>
+          <div id="full-tree-inspector" class="tree-inspector-bar">
+            Select any bonsai tree in your garden to view its study details, reflection note, or delete it.
+          </div>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="zen-card pad-md">
+            <div class="card-head">
+              <h3 class="card-title">Forest Planting History</h3>
+              <div class="btn-row">
+                <span class="zen-badge" id="history-count-badge">0 sessions</span>
+                <button type="button" id="clear-forest-history-btn" class="zen-mini-link">Clear History</button>
+              </div>
+            </div>
+            <div id="forest-history-list" class="history-list"></div>
+          </div>
+
+          <div class="zen-card pad-md">
+            <div class="card-head">
+              <h3 class="card-title">Bonsai Species Conservatory</h3>
+              <span class="zen-badge">Unlock with Coins or Level</span>
+            </div>
+            <div id="tree-store-grid" class="tree-store-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 4: PREP VAULT (FLASHCARDS + LEVEL 1-7 CODING TRACKER) ===================== -->
+      <section id="view-prep" class="view-section hidden">
+        <div class="zen-card pad-lg mb-20">
+          <div class="card-head wrap-head">
+            <div>
+              <h2 class="section-heading">Interview Prep Vault &amp; Coding Arena</h2>
+              <p class="muted-text">Rapid interview flashcards (Java, Spring Boot, Aptitude) + structured Level 1–7 Coding Practice Tracker</p>
+            </div>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" data-prep-tab="flashcards">📚 Revision Flashcards</button>
+              <button type="button" class="mode-btn" data-prep-tab="coding">💻 Level 1–7 Coding Tracker</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB A: FLASHCARDS -->
+        <div id="prep-tab-flashcards">
+          <div class="two-col-layout">
+            <div class="zen-card pad-lg">
+              <div class="card-head wrap-head">
+                <select id="fc-category-filter" class="compact-select">
+                  <option value="all">All Categories</option>
+                  <option value="Core Java & OOPs">Core Java &amp; OOPs</option>
+                  <option value="Spring & Spring Boot">Spring &amp; Spring Boot</option>
+                  <option value="Aptitude Shortcuts">Aptitude Shortcuts</option>
+                  <option value="revise">↻ Revise Again Queue</option>
+                </select>
+                <span class="zen-badge" id="fc-progress-badge">0 / 0 Mastered</span>
+              </div>
+
+              <!-- Interactive Flashcard Stage -->
+              <div id="flashcard-box" class="flashcard-box" tabindex="0" title="Click to flip answer">
+                <div class="fc-top-meta">
+                  <span class="zen-badge" id="fc-cat-pill">Core Java &amp; OOPs</span>
+                  <span class="tiny-muted" id="fc-counter">Card 1 of 1</span>
+                </div>
+                <div class="fc-question" id="fc-question-text">Loading flashcard...</div>
+                <div id="fc-answer-panel" class="fc-answer-panel hidden">
+                  <div class="fc-answer-label">Crisp Answer</div>
+                  <p id="fc-answer-text"></p>
+                </div>
+                <div class="fc-flip-hint" id="fc-flip-hint">Tap card to reveal answer ↓</div>
+              </div>
+
+              <div class="btn-row mt-16" style="justify-content:space-between;">
+                <button type="button" id="fc-prev-btn" class="btn-zen-outline pill-sm">← Prev</button>
+                <div class="btn-row">
+                  <button type="button" id="fc-revise-btn" class="btn-zen-outline pill-sm">↻ Revise Again</button>
+                  <button type="button" id="fc-gotit-btn" class="btn-terracotta pill-sm">✓ Got It (+10 XP)</button>
+                </div>
+                <button type="button" id="fc-next-btn" class="btn-zen-outline pill-sm">Next →</button>
+              </div>
+            </div>
+
+            <!-- Add Custom Flashcard + Deck Summary -->
+            <div class="stack-col">
+              <div class="zen-card pad-lg">
+                <h3 class="card-title mb-12">+ Add Your Own Flashcard</h3>
+                <form id="custom-fc-form">
+                  <div class="field-group">
+                    <label for="new-fc-cat">Category</label>
+                    <select id="new-fc-cat">
+                      <option value="Core Java & OOPs">Core Java &amp; OOPs</option>
+                      <option value="Spring & Spring Boot">Spring &amp; Spring Boot</option>
+                      <option value="Aptitude Shortcuts">Aptitude Shortcuts</option>
+                      <option value="System Design & SQL">System Design &amp; SQL</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="new-fc-q">Interview Question</label>
+                    <input type="text" id="new-fc-q" placeholder="e.g., What is Spring Boot Auto-Configuration?" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="new-fc-a">1–2 Line Crisp Answer</label>
+                    <textarea id="new-fc-a" rows="3" placeholder="Keep it sharp and interview-ready..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn-terracotta full-width">Add Card to Vault</button>
+                </form>
+              </div>
+
+              <div class="zen-card pad-md">
+                <h3 class="card-title mb-8">Deck Mastery Overview</h3>
+                <div id="fc-mastery-bars" class="analysis-bars-col"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: LEVEL 1-7 CODING PRACTICE TRACKER -->
+        <div id="prep-tab-coding" class="hidden">
+          <div class="zen-card pad-lg mb-20">
+            <div class="card-head wrap-head">
+              <div>
+                <h3 class="card-title">Level 1 → Level 7 Java &amp; DSA Mastery</h3>
+                <p class="tiny-muted" id="coding-overall-text">0 / 37 Problems Solved • +20 XP per solved problem</p>
+              </div>
+              <div class="zen-progress-track lg" style="max-width:280px;">
+                <div id="coding-overall-bar" class="zen-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div id="coding-level-pills" class="coding-level-pills mb-12"></div>
+
+            <form id="custom-coding-form" class="inline-grid-form">
+              <input type="text" id="new-code-title" placeholder="Add custom coding problem (e.g., LRU Cache using LinkedHashMap)" required />
+              <select id="new-code-level">
+                <option value="1">Level 1 • Basics</option>
+                <option value="2">Level 2 • OOP</option>
+                <option value="3">Level 3 • Numbers/Strings/Arrays</option>
+                <option value="4">Level 4 • Collections</option>
+                <option value="5">Level 5 • Java 8 &amp; Streams</option>
+                <option value="6">Level 6 • Exceptions</option>
+                <option value="7" selected>Level 7 • Advanced Logical</option>
+              </select>
+              <button type="submit" class="btn-terracotta">+ Add Problem</button>
+            </form>
+          </div>
+
+          <div class="zen-card pad-md">
+            <div class="card-head wrap-head">
+              <h3 class="card-title" id="coding-list-heading">All Coding Problems</h3>
+              <input type="text" id="coding-search-input" placeholder="Filter problems..." style="max-width:240px;padding:7px 12px;" />
+            </div>
+            <div id="coding-problems-list" class="task-list-full"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 5: CV PROJECTS (4-DAY TIMELINES + QA CHECKLIST) ===================== -->
+      <section id="view-projects" class="view-section hidden">
+        <div class="zen-card pad-lg mb-20">
+          <div class="card-head wrap-head">
+            <div>
+              <h2 class="section-heading">CV Projects Sprint Tracker</h2>
+              <p class="muted-text">Build at least <strong>5 strong CV projects</strong> — each includes a live <strong>4-day countdown</strong> &amp; Pre-Deploy QA Hygiene Checklist</p>
+            </div>
+            <div class="cv-goal-box">
+              <div class="cv-goal-label">CV Portfolio Goal: <strong id="cv-goal-count">0 / 5 Completed</strong></div>
+              <div class="zen-progress-track lg">
+                <div id="cv-goal-bar" class="zen-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <form id="project-form" class="inline-grid-form">
+            <input type="text" id="proj-title" placeholder="Project Title (e.g., Distributed Rate Limiter API)" required />
+            <input type="text" id="proj-stack" placeholder="Tech Stack (e.g., Java, Spring Boot, Redis, React)" required />
+            <input type="url" id="proj-repo" placeholder="GitHub / Live URL (optional)" />
+            <input type="text" id="proj-impact" placeholder="CV Bullet Impact (e.g., Reduced p99 latency by 42%)" />
+            <button type="submit" class="btn-terracotta">🚀 Start 4-Day Sprint</button>
+          </form>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </section>
+
+      <!-- ===================== VIEW 6: DAILY TASKS ===================== -->
+      <section id="view-tasks" class="view-section hidden">
+        <div class="stats-strip mb-20">
+          <div class="zen-card stat-mini">
+            <span class="stat-label">Total Intentions</span>
+            <strong class="stat-val" id="task-stat-total">0</strong>
+          </div>
+          <div class="zen-card stat-mini">
+            <span class="stat-label">Remaining Pending</span>
+            <strong class="stat-val text-terra" id="task-stat-pending">0</strong>
+          </div>
+          <div class="zen-card stat-mini">
+            <span class="stat-label">Completed</span>
+            <strong class="stat-val text-slate" id="task-stat-done">0</strong>
+          </div>
+          <div class="zen-card stat-mini">
+            <span class="stat-label">Completion Rate</span>
+            <strong class="stat-val text-mauve" id="task-stat-rate">0%</strong>
+          </div>
+        </div>
+
+        <div class="zen-card pad-lg mb-20">
+          <h2 class="card-title mb-12">Add Daily Intention / Prep Task</h2>
+          <form id="task-form" class="inline-grid-form">
+            <input type="text" id="task-title" placeholder="e.g., Solve 3 Dynamic Programming problems" required />
+            <select id="task-subject"></select>
+            <select id="task-priority">
+              <option value="High">High Priority</option>
+              <option value="Medium" selected>Medium Priority</option>
+              <option value="Low">Low Priority</option>
+            </select>
+            <input type="number" id="task-est-mins" min="5" max="180" value="25" placeholder="Mins" />
+            <button type="submit" class="btn-terracotta">+ Add Task</button>
+          </form>
+        </div>
+
+        <div class="two-col-layout">
+          <div class="zen-card pad-md">
+            <div class="card-head">
+              <h3 class="card-title">Pending Tasks (<span id="pending-list-count">0</span>)</h3>
+              <select id="task-subject-filter" class="compact-select">
+                <option value="all">All Subjects</option>
+              </select>
+            </div>
+            <div id="pending-tasks-list" class="task-list-full"></div>
+          </div>
+
+          <div class="zen-card pad-md">
+            <div class="card-head">
+              <h3 class="card-title">Completed Tasks (<span id="completed-list-count">0</span>)</h3>
+              <button type="button" id="clear-completed-btn" class="zen-mini-link">Clear Completed</button>
+            </div>
+            <div id="completed-tasks-list" class="task-list-full"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 7: JOB PIPELINE (INTERVIEW CRM) ===================== -->
+      <section id="view-jobs" class="view-section hidden">
+        <div class="zen-card pad-lg mb-20">
+          <div class="card-head wrap-head">
+            <div>
+              <h2 class="section-heading">Job Application &amp; Interview CRM</h2>
+              <p class="muted-text">Track interview countdowns, resume versions, follow-up due dates &amp; round notes</p>
+            </div>
+            <div id="jobs-pipeline-summary" class="btn-row"></div>
+          </div>
+
+          <form id="job-form" class="inline-grid-form">
+            <input type="text" id="job-company" placeholder="Company (e.g., Razorpay, Infosys)" required />
+            <input type="text" id="job-role" placeholder="Role (e.g., SDE-1 Backend)" required />
+            <select id="job-status">
+              <option value="Wishlist">Wishlist</option>
+              <option value="Applied" selected>Applied</option>
+              <option value="Coding Round">Coding Round</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <input type="text" id="job-package" placeholder="CTC / Location (e.g., ₹18 LPA • Pune)" />
+            <input type="datetime-local" id="job-interview-dt" title="Interview Date & Time (optional)" />
+            <input type="date" id="job-followup-date" title="Follow-up Reminder Date (optional)" />
+            <input type="text" id="job-resume-ver" placeholder="Resume Ver (e.g., Java_v3.pdf)" />
+            <button type="submit" class="btn-terracotta">+ Add Application</button>
+          </form>
+        </div>
+
+        <div class="zen-card pad-md">
+          <div class="card-head">
+            <h3 class="card-title">All Applications</h3>
+            <select id="job-status-filter" class="compact-select">
+              <option value="all">All Stages</option>
+              <option value="Wishlist">Wishlist</option>
+              <option value="Applied">Applied</option>
+              <option value="Coding Round">Coding Round</option>
+              <option value="Interview">Interview</option>
+              <option value="Offer">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div id="jobs-table-list" class="jobs-list"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 8: WEEKLY REPORT + 365-DAY HEATMAP ===================== -->
+      <section id="view-reports" class="view-section hidden">
+        <!-- 365-Day Consistency Heatmap (GitHub Style in Warm Terracotta) -->
+        <div class="zen-card pad-lg mb-20">
+          <div class="card-head wrap-head">
+            <div>
+              <h2 class="section-heading">365-Day Consistency Heatmap</h2>
+              <p class="muted-text" id="heatmap-summary-text">Every day you study deepens your terracotta sanctuary chain</p>
+            </div>
+            <div class="heatmap-legend">
+              <span class="tiny-muted">Less</span>
+              <span class="hm-cell hm-0"></span>
+              <span class="hm-cell hm-1"></span>
+              <span class="hm-cell hm-2"></span>
+              <span class="hm-cell hm-3"></span>
+              <span class="hm-cell hm-4"></span>
+              <span class="tiny-muted">More</span>
+            </div>
+          </div>
+          <div id="consistency-heatmap" class="heatmap-scroll"></div>
+        </div>
+
+        <div class="zen-card pad-lg mb-20">
+          <div class="card-head wrap-head">
+            <div>
+              <h2 class="section-heading">Weekly Insights &amp; Progress Archive</h2>
+              <p class="muted-text">100% date-accurate weekly analytics updated automatically inside JARVIS with full past history.</p>
+            </div>
+            <div class="btn-row">
+              <label class="tiny-muted" for="week-start-select" style="font-weight:700;">Week Starts:</label>
+              <select id="week-start-select" class="compact-select">
+                <option value="1">Monday</option>
+                <option value="0">Sunday</option>
+                <option value="6">Saturday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+              </select>
+              <button type="button" id="save-week-snapshot-btn" class="btn-zen-outline">📌 Save Snapshot</button>
+              <button type="button" id="download-report-png-btn" class="btn-terracotta">🖼 Download PNG</button>
+            </div>
+          </div>
+
+          <div id="active-weekly-report-panel" class="report-panel"></div>
+        </div>
+
+        <div class="zen-card pad-lg">
+          <div class="card-head wrap-head">
+            <div>
+              <h3 class="card-title">Previous Weekly Reports History (<span id="past-reports-count">0</span> Weeks Recorded)</h3>
+              <p class="tiny-muted">Finished weeks are archived automatically whenever a new week begins (including 0-hour weeks). Click any card to inspect.</p>
+            </div>
+            <button type="button" id="view-current-week-btn" class="btn-zen-outline hidden">← Back to Current Week</button>
+          </div>
+          <div id="weekly-history-grid" class="weekly-history-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 9: LEVEL & UNLOCKS + STREAK FREEZE SHIELD ===================== -->
+      <section id="view-levels" class="view-section hidden">
+        <div class="zen-card pad-lg mb-20">
+          <div class="level-hero">
+            <div class="level-hero-avatar" id="levels-avatar-slot"></div>
+            <div class="level-hero-info">
+              <span class="zen-badge" id="levels-tier-badge">BASE WARRIOR</span>
+              <h2 class="section-heading mt-8">Power Level <span id="levels-current-num">1</span></h2>
+              <p class="muted-text" id="levels-xp-detail">0 / 350 XP to Level 2</p>
+              <div class="zen-progress-track lg mt-12">
+                <div id="levels-xp-bar" class="zen-progress-fill" style="width:0%"></div>
+              </div>
+            </div>
+            <!-- Streak Freeze Shield Store Widget -->
+            <div class="freeze-shop-card">
+              <div style="font-size:1.5rem;">🛡</div>
+              <strong>Streak Freeze Shield</strong>
+              <p class="tiny-muted">Owned: <strong id="freeze-owned-count">0</strong> • Auto-saves your streak if you miss 1 day</p>
+              <button type="button" id="buy-freeze-btn" class="btn-terracotta pill-sm mt-4">Buy Shield • 150 FC</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="zen-card pad-lg">
+          <h3 class="card-title mb-16">Unlockable DBZ Avatars, Bonsai Trees &amp; Perks</h3>
+          <div id="unlocks-grid" class="unlocks-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================== VIEW 10: PROFILE, PRIVACY PIN & WHATSAPP BACKUP ===================== -->
+      <section id="view-profile" class="view-section hidden">
+        <div class="two-col-layout">
+          <div class="zen-card pad-lg">
+            <div class="profile-hero-row">
+              <div class="profile-avatar-xl" id="profile-avatar-preview"></div>
+              <div class="profile-hero-meta">
+                <div class="btn-row">
+                  <h2 class="section-heading" id="profile-name-display">User</h2>
+                  <span class="zen-badge" id="profile-age-badge">Age --</span>
+                </div>
+                <p class="muted-text mt-4" id="profile-goal-display">Goal: Not set</p>
+                <div class="btn-row mt-8">
+                  <span class="zen-badge" id="profile-level-chip">Level 1</span>
+                  <span class="zen-badge" id="profile-trees-chip">🌸 0 Trees</span>
+                  <span class="zen-badge" id="profile-streak-chip">🔥 0-Day Streak</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-form-grid mt-20">
+              <div class="field-group">
+                <label for="prof-edit-name">Your Name</label>
+                <input type="text" id="prof-edit-name" />
+              </div>
+              <div class="field-group">
+                <label for="prof-edit-age">Your Age</label>
+                <input type="number" id="prof-edit-age" min="10" max="99" />
+              </div>
+              <div class="field-group">
+                <label for="prof-edit-goal">Main Goal</label>
+                <input type="text" id="prof-edit-goal" placeholder="e.g., Crack Software Engineer Role" />
+              </div>
+              <div class="field-group">
+                <label for="prof-edit-daily">Daily Focus Target (Hours)</label>
+                <input type="number" id="prof-edit-daily" min="1" max="16" step="0.5" value="4" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="prof-edit-why">Why I'm Using JARVIS</label>
+              <textarea id="prof-edit-why" rows="2" placeholder="Your personal motivation..."></textarea>
+            </div>
+            <div class="two-field-row">
+              <div class="field-group">
+                <label for="prof-new-pin">Change 4-Digit Privacy PIN (Optional)</label>
+                <input type="password" id="prof-new-pin" maxlength="4" inputmode="numeric" placeholder="Leave blank to keep current PIN" />
+              </div>
+              <div class="field-group" style="justify-content:flex-end;">
+                <button type="button" id="prof-lock-switch-btn" class="btn-zen-outline full-width">🔒 Lock / Switch Profile</button>
+              </div>
+            </div>
+            <div class="btn-row mt-12">
+              <button type="button" id="save-profile-btn" class="btn-terracotta">Save Profile Details</button>
+              <button type="button" id="wipe-all-data-btn" class="btn-danger-soft">🗑 Reset Prep Data</button>
+              <button type="button" id="delete-profile-btn" class="btn-danger-soft">⚠ Delete Profile</button>
+            </div>
+          </div>
+
+          <div class="zen-card pad-lg">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Dragon Ball Z Animated Avatars</h3>
+                <p class="tiny-muted">Choose your warrior • Unlock higher forms by nurturing bonsai trees &amp; leveling up</p>
+              </div>
+            </div>
+            <div id="avatar-picker-grid" class="avatar-picker-grid"></div>
+          </div>
+        </div>
+
+        <div class="two-col-layout mt-20">
+          <!-- WhatsApp Data Backup & Restore + Storage Meter -->
+          <div class="zen-card pad-lg">
+            <div class="card-head">
+              <h3 class="card-title">WhatsApp Data Backup &amp; Restore</h3>
+              <span class="zen-badge" id="storage-meter-badge">Storage: 0 KB</span>
+            </div>
+            <p class="tiny-muted mb-12">Apna poora JARVIS data apne khud ke WhatsApp number pe safe backup bhejo — ya kabhi bhi naye phone/APK pe preview karke restore kar lo.</p>
+
+            <div class="field-group">
+              <label for="backup-wa-number">Your WhatsApp Number (for Personal Backup Chat)</label>
+              <input type="tel" id="backup-wa-number" placeholder="+91 98765 43210" />
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="wa-send-backup-btn" class="btn-terracotta">💬 Send Backup to WhatsApp</button>
+              <button type="button" id="wa-copy-backup-btn" class="btn-zen-outline">📋 Copy Code</button>
+            </div>
+
+            <div class="field-group mt-16">
+              <label for="wa-restore-input">Restore From WhatsApp Backup Message</label>
+              <textarea id="wa-restore-input" rows="2" placeholder="Paste your JARVIS_BACKUP::...::END message from WhatsApp here"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" id="wa-restore-btn" class="btn-zen-outline">📥 Preview &amp; Restore</button>
+              <button type="button" id="json-download-btn" class="btn-zen-outline">⬇ Save .json</button>
+              <label class="btn-zen-outline file-upload-btn">
+                ⬆ Import .json
+                <input type="file" id="json-import-input" accept="application/json" hidden />
+              </label>
+            </div>
+            <p class="tiny-muted mt-12" id="last-backup-label">Last backup: Not created yet</p>
+          </div>
+
+          <!-- Study Subjects & Achievements -->
+          <div class="zen-card pad-lg">
+            <h3 class="card-title mb-12">Study Subjects &amp; Focus Areas</h3>
+            <form id="subject-form" class="subject-add-row">
+              <input type="text" id="new-subject-name" placeholder="Add subject (e.g., Spring Boot, SQL, Aptitude)" required />
+              <input type="color" id="new-subject-color" value="#CF8874" title="Pick accent color" />
+              <button type="submit" class="btn-terracotta">Add</button>
+            </form>
+            <div id="subjects-chip-list" class="subjects-chip-list mt-12"></div>
+            <div id="profile-achievements-list" class="btn-row mt-16"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Native Mobile / APK Thumb-Friendly Bottom Tab Bar (< 860px) -->
+    <nav class="mobile-bottom-nav zen-card" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+      <button type="button" class="mnav-item active" data-mview="dashboard"><span>⊞</span><small>Home</small></button>
+      <button type="button" class="mnav-item" data-mview="timer"><span>⏱</span><small>Focus</small></button>
+      <button type="button" class="mnav-item" data-mview="forest"><span>🌸</span><small>Forest</small></button>
+      <button type="button" class="mnav-item" data-mview="prep"><span>📚</span><small>Prep</small></button>
+      <button type="button" class="mnav-item" id="mnav-more-btn"><span>☰</span><small>More</small></button>
+    </nav>
+  </div>
+
+  <!-- ===================== SESSION COMPLETE REFLECTION + AUTO-BREAK MODAL ===================== -->
+  <div id="reflection-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="zen-card modal-box">
+      <h3 class="card-title mb-4">🌸 Bonsai Nurtured!</h3>
+      <p class="muted-text mb-12" id="reflection-summary-text">Great focus session!</p>
+      <div class="field-group">
+        <label for="reflection-note-input">1-Line Session Reflection (Optional — saved to Forest History)</label>
+        <input type="text" id="reflection-note-input" placeholder="e.g., Solved 3 Graph BFS problems & revised HashMap internals" />
+      </div>
+      <div class="btn-row mt-12">
+        <button type="button" id="reflect-break-5-btn" class="btn-terracotta pill-sm">☕ Start 5m Break</button>
+        <button type="button" id="reflect-break-10-btn" class="btn-zen-outline pill-sm">☕ 10m Break</button>
+        <button type="button" id="reflect-save-close-btn" class="btn-zen-outline pill-sm">Save &amp; Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CUSTOM ZEN CONFIRMATION MODAL ===================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="zen-card modal-box">
+      <h3 class="card-title mb-8" id="confirm-title">Confirm Action</h3>
+      <p class="muted-text mb-16" id="confirm-message">Are you sure?</p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" id="confirm-cancel-btn" class="btn-zen-outline pill-sm">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="btn-terracotta pill-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== OFFLINE STUDY LOG MODAL ===================== -->
+  <div id="offline-log-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="zen-card modal-box">
+      <div class="card-head">
+        <h3 class="card-title">Log Offline Study Session</h3>
+        <button type="button" id="close-offline-modal-btn" class="btn-zen-outline pill-sm">✕</button>
+      </div>
+      <p class="tiny-muted mb-12">Studied offline in a book or IDE? Log it here to nurture a bonsai &amp; keep your Heatmap + Weekly Report accurate.</p>
+      <form id="offline-log-form">
+        <div class="field-group">
+          <label for="offline-subject">Subject</label>
+          <select id="offline-subject" required></select>
+        </div>
+        <div class="two-field-row">
+          <div class="field-group">
+            <label for="offline-mins">Duration (Minutes)</label>
+            <input type="number" id="offline-mins" min="5" max="480" value="30" required />
+          </div>
+          <div class="field-group">
+            <label for="offline-date">Date</label>
+            <input type="date" id="offline-date" required />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="offline-tree">Bonsai Species</label>
+          <select id="offline-tree"></select>
+        </div>
+        <div class="field-group">
+          <label for="offline-note">1-Line Reflection Note (Optional)</label>
+          <input type="text" id="offline-note" placeholder="What did you cover?" />
+        </div>
+        <div class="btn-row mt-12" style="justify-content:flex-end;">
+          <button type="button" id="cancel-offline-btn" class="btn-zen-outline pill-sm">Cancel</button>
+          <button type="submit" class="btn-terracotta pill-sm">🌸 Log &amp; Plant Bonsai</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== UNIVERSAL ZEN EDIT MODAL ===================== -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="zen-card modal-box">
+      <div class="card-head">
+        <h3 class="card-title" id="edit-modal-title">Edit Item</h3>
+        <button type="button" id="close-edit-modal-btn" class="btn-zen-outline pill-sm">✕</button>
+      </div>
+      <form id="edit-modal-form">
+        <div id="edit-modal-fields"></div>
+        <div class="btn-row mt-12" style="justify-content:flex-end;">
+          <button type="button" id="cancel-edit-btn" class="btn-zen-outline pill-sm">Cancel</button>
+          <button type="submit" class="btn-terracotta pill-sm">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== 4-4-4 BOX BREATHING MODAL ===================== -->
+  <div id="breathing-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="zen-card modal-box">
+      <div class="card-head">
+        <h3 class="card-title">4-4-4 Box Breathing</h3>
+        <button type="button" id="close-breathe-btn" class="btn-zen-outline pill-sm">✕</button>
+      </div>
+      <div class="breathe-stage">
+        <div id="breathe-circle" class="breathe-circle">
+          <span id="breathe-phase-text">Inhale</span>
+          <strong id="breathe-count">4</strong>
+        </div>
+      </div>
+      <p class="muted-text text-center">Calm your mind before diving into deep work.</p>
+    </div>
+  </div>
+
+
+  <!-- ===================== JARVIS LOGIN WELCOME POP-UP MODAL ===================== -->
+  <div id="jarvis-welcome-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jarvis-welcome-heading">
+    <div class="zen-card modal-box jarvis-welcome-box">
+      <div class="welcome-reactor-stage">
+        <svg class="arc-reactor-svg arc-reactor-xl" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="arcGlow_welcome" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="32%" stop-color="#8BF0FF"/>
+                <stop offset="68%" stop-color="#2CC8F2" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#2CC8F2" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="arcRing_welcome" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7EEFFF"/>
+                <stop offset="50%" stop-color="#35C8F2"/>
+                <stop offset="100%" stop-color="#86E8FF"/>
+              </linearGradient>
+              <linearGradient id="arcCoil_welcome" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E2A48E"/>
+                <stop offset="50%" stop-color="#CF8874"/>
+                <stop offset="100%" stop-color="#9A6050"/>
+              </linearGradient>
+            </defs>
+            <!-- Soft Energy Halo -->
+            <circle cx="50" cy="50" r="46" fill="url(#arcGlow_welcome)" opacity="0.34" class="arc-halo-pulse"/>
+            <!-- Dark Metallic Outer Casing -->
+            <circle cx="50" cy="50" r="43" fill="#1b2430" stroke="#475b70" stroke-width="2"/>
+            <circle cx="50" cy="50" r="39.5" fill="none" stroke="#cf8874" stroke-width="1" stroke-dasharray="6 4" opacity="0.7"/>
+            <!-- Rotating Outer Energy Ring + 10 Coils -->
+            <g class="arc-spin-cw">
+              <circle cx="50" cy="50" r="33.5" fill="none" stroke="url(#arcRing_welcome)" stroke-width="6.5" opacity="0.92"/>
+              <circle cx="50" cy="50" r="33.5" fill="none" stroke="#E8FCFF" stroke-width="1.6" stroke-dasharray="14 7.05"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(0 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(36 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(72 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(108 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(144 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(180 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(216 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(252 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(288 50 50)"/>
+              <rect x="47.2" y="10.5" width="5.6" height="11.5" rx="2" fill="url(#arcCoil_welcome)" stroke="#1d2b3a" stroke-width="0.9" transform="rotate(324 50 50)"/>
+            </g>
+            <!-- Counter-Rotating Inner Turbine Ring -->
+            <g class="arc-spin-ccw">
+              <circle cx="50" cy="50" r="23.5" fill="#132232" stroke="#53D9FF" stroke-width="2.2"/>
+              <circle cx="50" cy="50" r="20.5" fill="none" stroke="#9DF2FF" stroke-width="1.4" stroke-dasharray="6 5"/>
+              <path d="M50 28 L53 35 L47 35 Z" fill="#8BF0FF"/>
+              <path d="M50 72 L53 65 L47 65 Z" fill="#8BF0FF"/>
+              <path d="M28 50 L35 53 L35 47 Z" fill="#8BF0FF"/>
+              <path d="M72 50 L65 53 L65 47 Z" fill="#8BF0FF"/>
+            </g>
+            <!-- Pulsing Arc Reactor Core -->
+            <g class="arc-core-pulse">
+              <circle cx="50" cy="50" r="14.5" fill="url(#arcGlow_welcome)"/>
+              <polygon points="50,38.5 60,55.8 40,55.8" fill="none" stroke="#E9FDFF" stroke-width="1.7" stroke-linejoin="round" opacity="0.92"/>
+              <circle cx="50" cy="50" r="7" fill="#F2FEFF"/>
+            </g>
+          </svg>
+      </div>
+      <div class="welcome-status-pill">
+        <span class="arc-live-dot"></span>
+        <span id="jarvis-welcome-tag">JARVIS SYSTEMS ONLINE</span>
+      </div>
+      <h2 class="welcome-popup-title" id="jarvis-welcome-heading">Welcome back, User!</h2>
+      <p class="welcome-popup-msg" id="jarvis-welcome-message">All focus systems are calibrated and standing by.</p>
+
+      <div class="welcome-goal-box" id="jarvis-welcome-goal-box">
+        <span class="tiny-muted" style="font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">Active Mission</span>
+        <strong id="jarvis-welcome-goal-text">Crack Software Engineer Role</strong>
+      </div>
+
+      <div class="welcome-metrics-row">
+        <div class="welcome-metric-chip">
+          <strong id="jw-level-val">Lvl 1</strong>
+          <span>Power Level</span>
+        </div>
+        <div class="welcome-metric-chip">
+          <strong id="jw-streak-val">0 Days</strong>
+          <span>Focus Streak</span>
+        </div>
+        <div class="welcome-metric-chip">
+          <strong id="jw-tasks-val">0 Pending</strong>
+          <span>Daily Tasks</span>
+        </div>
+      </div>
+
+      <button type="button" id="jarvis-welcome-enter-btn" class="btn-terracotta full-width mt-16">
+        Initialize Sanctuary →
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== DELETE USER MODAL (FROM PRIVACY GATE) ===================== -->
+  <div id="delete-user-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="zen-card modal-box">
+      <div class="card-head">
+        <h3 class="card-title">🗑 Delete User Profile</h3>
+        <button type="button" id="close-del-user-btn" class="btn-zen-outline pill-sm">✕</button>
+      </div>
+      <p class="muted-text mb-12" id="del-user-desc">Enter this user's 4-digit PIN to permanently delete their profile and all data from this device.</p>
+      <form id="del-user-form">
+        <div class="field-group" id="del-user-pin-group">
+          <label for="del-user-pin-input">Profile's 4-Digit PIN</label>
+          <input type="password" id="del-user-pin-input" maxlength="4" inputmode="numeric" placeholder="••••" class="pin-code-input" autocomplete="off" />
+        </div>
+        <div id="del-user-error" class="form-error"></div>
+        <div class="btn-row mt-12" style="justify-content:space-between;">
+          <button type="button" id="force-del-user-btn" class="zen-mini-link" title="Remove profile if PIN was forgotten">Forgot PIN? Force Delete</button>
+          <div class="btn-row">
+            <button type="button" id="cancel-del-user-btn" class="btn-zen-outline pill-sm">Cancel</button>
+            <button type="submit" class="btn-danger-soft pill-sm">Delete Permanently</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/avatars.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/forest.js"></script>
+  <script src="js/prepdata.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
